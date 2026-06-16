@@ -5,20 +5,20 @@ plugins {
 
 android {
 	defaultConfig {
-		compileSdk = 35
-		buildToolsVersion = "35.0.0"
+		compileSdk = 37
+		buildToolsVersion = "37.0.0"
 		applicationId("edu.ohiostate.whereami")
 		minSdkVersion(26)
-		targetSdkVersion(35)
+		targetSdkVersion(37)
 		versionCode = 1
 		versionName = "1.0"
 		vectorDrawables.useSupportLibrary = true
 	}
 	compileOptions {
-		sourceCompatibility JavaVersion.VERSION_17
-		targetCompatibility JavaVersion.VERSION_17
+		sourceCompatibility JavaVersion.VERSION_11
+		targetCompatibility JavaVersion.VERSION_11
 	}
-	namespace('edu.ohiostate.whereami')
+	namespace = "edu.ohiostate.whereami"
 }
 
 secrets {
@@ -40,10 +40,10 @@ dependencies {
 	implementation(fileTree(include: ['*.jar'], dir: 'libs'))
 
 	constraints {
-		implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.0.21") {
+		implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$rootProject.kotlinVersion") {
 			because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
 		}
-		implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.0.21") {
+		implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:$rootProject.kotlinVersion") {
 			because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
 		}
 	}
